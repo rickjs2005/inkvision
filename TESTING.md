@@ -27,15 +27,16 @@ Sobe três processos via Turbo:
 
 ## 3. Contas de teste
 
-Todas com a senha **`inkvision123`**:
+As contas de demonstração são criadas pelo seed exclusivamente em banco de teste isolado. Configure `DEMO_SEED_PASSWORD` com uma senha exclusiva antes de executar `pnpm setup:local`; consulte a saída do seed no terminal para identificar as contas de teste. Não use credenciais de exemplo em implantação pública.
 
-| E-mail | Papel |
-|---|---|
-| `admin@inkvision.app` | Admin da plataforma |
-| `alma@inkvision.app` | Dona do Estúdio Alma |
-| `rafa@inkvision.app` | Tatuador (já tem 1 pedido novo) |
-| `bia@inkvision.app` | Tatuador |
-| `cliente@inkvision.app` | Cliente (já tem 1 pedido enviado) |
+| Papel |
+|---|
+| Administrador da plataforma |
+| Proprietário de estúdio |
+| Tatuador (dois perfis) |
+| Cliente |
+
+O roteiro abaixo usa os papéis, não identidades fixas.
 
 ## 4. Roteiro de teste (fluxo completo)
 
@@ -44,11 +45,11 @@ Todas com a senha **`inkvision123`**:
 2. `/tatuadores` — filtre por estilo. Abra **Rafa Costa** (`/t/...`) — veja o portfólio, curta e comente (precisa estar logado).
 3. `/s/alma` — página pública do estúdio.
 
-**Como cliente** (`cliente@inkvision.app`)
+**Como cliente**
 4. No perfil de um tatuador, clique **Solicitar orçamento** — escolha estilo, parte do corpo, escreva o briefing e anexe referências → envia o pedido.
 5. `/pedidos` → abra o pedido. Aqui você acompanha o status e conversa pelo **chat em tempo real**.
 
-**Como tatuador** (`rafa@inkvision.app`, em outra aba/navegador)
+**Como tatuador**
 6. `/artista` → seu perfil → **Pedidos recebidos** → abra o pedido → **envie o orçamento** (valor + sinal).
 
 **Cliente**
@@ -70,10 +71,10 @@ Todas com a senha **`inkvision123`**:
 
 **Como tatuador**, em `/artista/.../agenda` você define a disponibilidade semanal que gera os horários ofertados ao cliente.
 
-**Como dona** (`alma@inkvision.app`)
+**Como dona**
 11. `/painel` → no card do estúdio: **Tatuadores** (adicionar por e-mail) e **Pagamentos** (conectar conta, assinar plano).
 
-**Como admin** (`admin@inkvision.app`)
+**Como admin**
 14. `/admin` — dashboard com MRR, receita, estúdios, uso de IA e gráficos (números reais aparecem depois de fechar um pedido).
 15. `/admin/estudios` — cadastrar/suspender/remover estúdios · `/admin/logs` — auditoria.
 
@@ -102,4 +103,4 @@ pnpm seed:demo      # recria o estúdio, tatuadores e pedido de exemplo (só em 
 
 ## Nota de segurança (produção)
 
-O isolamento multi-tenant tem duas camadas: a extensão do Prisma (filtro por `studioId` em toda query) e o RLS do Postgres. **Em produção, o app deve conectar com um role NÃO-superusuário** (ex.: `inkvision_app`), senão o Postgres ignora o RLS. O `prisma dev` local só oferece o superusuário, então a camada de RLS não é exercida no dev (a extensão continua isolando tudo corretamente); os testes de RLS puro rodam contra o banco de produção/Supabase.
+O isolamento multi-tenant tem duas camadas: a extensão do Prisma (filtro por `studioId` em toda query) e o RLS do Postgres. **Em produção, o app deve conectar com um role NÃO-superusuário** (ex.: `inkvision_app`), senão o Postgres ignora o RLS. O `prisma dev` local só oferece o superusuário, então a camada de RLS não é exercida no dev (a extensão continua isolando tudo corretamente); os testes de RLS puro devem rodar contra um banco isolado de testes configurado com a função de aplicação.
